@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Friuli & Alpes Julianos · Uma viagem para nós dois</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3F1EA; --ink:#1C2A22; --soca:#2E8B86; --soca-deep:#1C5E5A;
+    --forest:#1E3A2D; --stone:#C9B79C; --wine:#9B3B47; --muted:#5E6E64;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-snap-type:y mandatory;scroll-behavior:smooth;}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:#0c1611;
+    -webkit-font-smoothing:antialiased;line-height:1.6;}
+
+  .slide{min-height:100vh;scroll-snap-align:start;position:relative;
+    display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;color:#fff;}
+  .bg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0;}
+  .scrim{position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg,rgba(12,22,17,.30)0%,rgba(12,22,17,.20)42%,rgba(12,22,17,.86)100%);}
+  .content{position:relative;z-index:2;width:100%;max-width:1080px;margin:0 auto;
+    padding:0 40px 64px;}
+  .num{font-size:.74rem;letter-spacing:.34em;text-transform:uppercase;font-weight:600;
+    color:var(--stone);margin-bottom:18px;}
+  .slide h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(2.1rem,5.2vw,3.7rem);
+    line-height:1.04;letter-spacing:-.01em;margin-bottom:16px;}
+  .slide p.lede{font-size:clamp(1rem,1.5vw,1.18rem);max-width:46ch;color:#EAF0EA;font-weight:300;margin-bottom:20px;}
+  .place{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--stone);
+    font-weight:600;margin-bottom:10px;}
+  ul.hi{list-style:none;display:flex;flex-wrap:wrap;gap:8px 10px;max-width:60ch;}
+  ul.hi li{font-size:.84rem;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);
+    border-radius:30px;padding:5px 14px;backdrop-filter:blur(4px);font-weight:400;}
+
+  /* split photo strip on some slides */
+  .strip{position:absolute;top:0;right:0;height:100%;width:38%;z-index:1;display:none;}
+  .strip .s{height:50%;background-size:cover;background-position:center;
+    border-left:3px solid rgba(243,241,234,.85);}
+  .strip .s:first-child{border-bottom:3px solid rgba(243,241,234,.85);}
+  @media(min-width:900px){
+    .strip{display:block;}
+    .has-strip .content{max-width:1080px;}
+    .has-strip .scrim{background:linear-gradient(180deg,rgba(12,22,17,.32)0%,rgba(12,22,17,.78)100%);}
+  }
+
+  /* COVER */
+  .cover .content{padding-bottom:72px;}
+  .cover h1{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(2.6rem,7vw,5.4rem);
+    line-height:1.0;letter-spacing:-.015em;margin-bottom:18px;}
+  .cover h1 b{font-weight:600;}
+  .cover .sub{font-size:clamp(1.05rem,1.8vw,1.4rem);color:#EDF2ED;font-weight:300;max-width:42ch;margin-bottom:26px;}
+  .cover .facts{display:flex;flex-wrap:wrap;gap:10px 30px;font-size:.86rem;color:#CFE0D9;
+    border-top:1px solid rgba(255,255,255,.25);padding-top:18px;}
+  .cover .facts b{color:#fff;font-weight:600;}
+  .scroll-cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:3;
+    font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7);
+    animation:bob 2.4s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(7px);}}
+
+  /* MANIFESTO (light slide) */
+  .manifesto{background:var(--paper);color:var(--ink);justify-content:center;min-height:100vh;}
+  .manifesto .content{padding:90px 40px;max-width:920px;}
+  .manifesto .num{color:var(--wine);}
+  .manifesto h2{color:var(--forest);}
+  .manifesto .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:34px;}
+  .manifesto .card h3{font-family:'Fraunces',serif;font-size:1.18rem;color:var(--soca-deep);margin-bottom:8px;}
+  .manifesto .card p{font-size:.92rem;color:var(--muted);}
+  .manifesto .closing{font-family:'Fraunces',serif;font-style:italic;font-size:1.3rem;
+    color:var(--forest);margin-top:40px;max-width:38ch;font-weight:400;}
+  @media(max-width:760px){.manifesto .grid{grid-template-columns:1fr;}}
+
+  /* RHYTHM (light) */
+  .rhythm{background:var(--forest);color:#E9F0E9;justify-content:center;}
+  .rhythm .content{padding:90px 40px;}
+  .rhythm .num{color:var(--stone);}
+  .rhythm h2{color:#fff;}
+  .timeline{margin-top:30px;border-left:2px solid rgba(255,255,255,.3);padding-left:24px;}
+  .timeline .row{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.12);
+    display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;}
+  .timeline .row:last-child{border-bottom:none;}
+  .timeline .nn{font-family:'Fraunces',serif;font-size:1.05rem;color:var(--stone);flex:0 0 auto;min-width:62px;}
+  .timeline .pl{font-weight:600;flex:0 0 auto;min-width:150px;}
+  .timeline .ds{color:#C6D3C6;font-size:.9rem;font-weight:300;}
+
+  /* CLOSE */
+  .close .content{padding-bottom:80px;}
+  .close h2{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:300;}
+  .close h2 b{font-weight:600;}
+  .close .q{font-family:'Fraunces',serif;font-style:italic;font-size:1.3rem;color:#EDF2ED;
+    max-width:40ch;margin-top:14px;font-weight:300;}
+
+  /* GALERIA */
+  .gallery{background:#0c1611;justify-content:center;}
+  .gallery .content{padding:80px 40px;max-width:1120px;}
+  .gallery .num{color:var(--stone);}
+  .gallery h2{color:#fff;margin-bottom:8px;}
+  .gallery .sub{color:#C6D3C6;font-weight:300;margin-bottom:26px;max-width:52ch;font-size:1rem;}
+  .gallery .grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:210px;gap:12px;}
+  .gallery figure{position:relative;border-radius:7px;overflow:hidden;margin:0;background:#16241c;}
+  .gallery figure.tall{grid-row:span 2;}
+  .gallery figure.wide{grid-column:span 2;}
+  .gallery img{width:100%;height:100%;object-fit:cover;display:block;}
+  .gallery figcaption{position:absolute;left:0;right:0;bottom:0;color:#fff;font-size:.74rem;
+    padding:20px 11px 9px;background:linear-gradient(transparent,rgba(12,22,17,.85));font-weight:500;}
+  @media(max-width:760px){.gallery .grid{grid-template-columns:1fr 1fr;grid-auto-rows:150px;}
+    .gallery figure.wide{grid-column:span 2;}.gallery figure.tall{grid-row:span 1;}}
+
+  /* ---- IMPRESSÃO / SALVAR COMO PDF: cada slide = 1 página, com fotos ---- */
+  @media print{
+    @page{size:landscape;margin:0;}
+    html{scroll-snap-type:none;}
+    body{background:#0c1611;}
+    .scroll-cue{display:none;}
+    .slide{min-height:auto;height:100vh;page-break-after:always;break-after:page;
+      page-break-inside:avoid;break-inside:avoid;}
+    .slide:last-child{page-break-after:auto;}
+    /* força fundo e fotos a saírem na impressão mesmo sem marcar a caixa */
+    .bg,.strip .s,.scrim,.slide,.manifesto,.rhythm{
+      -webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .manifesto,.rhythm{height:100vh;justify-content:center;}
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="slide cover">
+  <div class="bg" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AJRVUZNVRWZ520sa5WXfLZN_hONsEFVMyNNPBrgrtJWyMGZfFCE3asCAvA43jP1EzMClbC5vseK68MJHEtl-Dvo5-fvYW3MLDvn7lfEs6j2B82EWZGZr-jCMEak7uumPkOg4FAh_KJr3zoSgmDbmlQ=s4800-w800-h600');"></div>
+  <div class="scrim"></div>
+  <div class="content">
+    <h1>Friuli &amp; <b>Alpes Julianos</b></h1>
+    <p class="sub">Um arco entre a Itália do vinho e o coração esmeralda da Eslovênia. Dezesseis dias só nós dois.</p>
+    <div class="facts">
+      <span><b>Quando</b> · Agosto</span>
+      <span><b>Duração</b> · 16 dias</span>
+      <span><b>Quem</b> · nós dois</span>
+      <span><b>Ritmo</b> · aventura de dia, conforto à noite</span>
+    </div>
+  </div>
+  <div class="scroll-cue">role para descer ↓</div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="slide manifesto">
+  <div class="content">
+    <p class="num">A ideia</p>
+    <h2>Uma viagem que junta tudo<br>o que a gente ama.</h2>
+    <p class="lede" style="color:var(--muted);max-width:54ch;">Não é uma viagem de cidade nem uma viagem de mochila. É a combinação rara: trilhas de tirar o fôlego durante o dia, e à noite uma mesa estrelada, um chalé de vidro, uma taça de vinho onde ele nasce. Sempre voltando para uma cama boa.</p>
+    <div class="grid">
+      <div class="card"><h3>Aventura sem abrir mão do conforto</h3><p>Caminhadas intensas de dia, mas dormindo todo dia numa base boutique — nada de acampar, nada de carregar peso. A montanha de dia, o spa à noite.</p></div>
+      <div class="card"><h3>Comida na própria origem</h3><p>Presunto de San Daniele onde ele é curado. Vinho do Collio na vinícola que o faz. E uma das melhores cozinhas do mundo, a poucos minutos do nosso quarto.</p></div>
+      <div class="card"><h3>Lugares quase secretos</h3><p>Fugindo das multidões: vales tranquilos, lagos alpinos, vilarejos onde quase não se ouve outra língua. Exclusivo, nosso, sem fila.</p></div>
+    </div>
+    <p class="closing">“De manhã, um pico. À tarde, um rio esmeralda. À noite, a melhor refeição da nossa vida.”</p>
+  </div>
+</section>
+
+<!-- VENEZA -->
+<section class="slide has-strip">
+  <div class="bg" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AJRVUZOhxDYzqF5wzIPlFnL0NQvXZmTkbNdGT06COcQha1UFWZWE7XZY0nqC6kSQwH30BpEkGqZfWy62rFnGN7jZZaljSUr_L6qe8PDymaFeVK_E1aqTfTVyJwGwH13yfSFqdrZP0qS9wLC-8ofJkQ=s4800-w800-h600');"></div>
+  <div class="scrim"></div>
+  <div class="strip">
+    <div class="s" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AJRVUZOIdRR0noGoJQ7LXL6zF1h15JH0ocuNahpUvU1qpGJ4L7ffSziRVdm1GTYxjxgzQZZ9OmJhCtV-MQ1QO3owrO_Qk1HoxebEfflMFh1a1G9LTAZv4oTcfZ45FrdJKv4aPVXGBsZF7Qqo-Okt2MEAwMTgkg=s4800-w800-h600');"></div>
+    <div class="s" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AJRVUZPpvn1w9il9uPfnJG0NkRxIGb0W1HuSWr9fzg4S4pdoZbbRoMy8jlC3qjQbPqNolBrRL4J3fsiMLiZ_yiQUGnFn4q_VfoATayVB6hTiMacv7lC_L0YHzByffj7ACcnVy5CQpGDjR_faJlnlgWSLHS9PbA=s4800-w800-h600');"></div>
+  </div>
+  <div class="content">
+    <p class="num">Etapa 01 · 2 noites</p>
+    <p class="place">Veneza</p>
+    <h2>A chegada que já é<br>parte da viagem.</h2>
+    <p class="lede">Aterrissamos e seguimos para a cidade de barco — não há carro, não há pressa. Dois dias para o corpo se ajustar ao fuso, andando por Cannaregio e Dorsoduro, longe do aperto de San Marco. Cicchetti em <i>bacari</i> de verdade ao entardecer, o mercado de Rialto ao amanhecer. E, só em 2026, a Bienal de Arte espalhada pela cidade.</p>
+    <ul class="hi"><li>Hotel boutique em bairro tranquilo</li><li>Cicchetti &amp; spritz à beira-canal</li><li>Bienal de Arte 2026</li><li>Zero estresse, só descompressão</li></ul>
+  </div>
+</section>
+
+<!-- FRIULI -->
+<section class="slide has-strip">
+  <div class="bg" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AJRVUZPOu8ULZ3ardhNEYi7xu32-i8nhwcnnEGv52cEA8FYY8Eus8WizwGHCAYAYY6BNMR8foAfq3pB_bp3sQ3kgfUMEzAtxSoTHwZ0pucilg1bsMq-KkyWBugf-D7hEJaOo_Ph08_tfU4UGnqK83DY=s4800-w800-h600');"></div>
+  <div class="scrim"></div>
+  <div class="strip">
+    <div class="s" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AJRVUZNNeJIY8zSTwQ4hZWzWp5MlOHkRDrVIxlDuzeHLEWc1h4-ghhJfPYvFSuqmAq4j21mx8WkqIwZ-1arRxks_LEPbbmr_zGoTYYdXSpn1yqOLpuxPb4hRwjXO0uZOULWuW22AaQU9PcD_tdrM=s4800-w800-h473');"></div>
+    <div class="s" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AJRVUZNq6FwA2Fre2IYZL2EP90k7Ckuwz4mmvWRQ67cgob4QyXrJszQRoMGkNS5g0Vj2ZpoBYZF9lXc2xZfqNH6kcD5PvSXf6EwmFlTqMKPT9J2ti2fzxzukwUPyAiyfXHP_vU7VVmykPLgsuSA6=s4800-w800-h600');"></div>
+  </div>
+  <div class="content">
+    <p class="num">Etapa 02 · 3 noites · La Subida, Cormòns</p>
+    <p class="place">Friuli · Collio</p>
+    <h2>Dormir num bosque,<br>jantar nas estrelas.</h2>
+    <p class="lede">Nossa base é a La Subida: casinhas de campo espalhadas por um bosque, lareira, vinhedos ao redor — e um restaurante 1 estrela Michelin a poucos passos. De dia, visitamos San Daniele para comer o presunto onde ele nasce, e bebemos Ribolla Gialla na própria vinícola que a faz. É a Itália que poucos conhecem: sem multidão, pura, gostosa.</p>
+    <ul class="hi"><li>Relais boutique no bosque</li><li>Jantar 1★ Michelin</li><li>Presunto de San Daniele na origem</li><li>Vinho do Collio na vinícola</li><li>Caminhada leve entre vinhas</li></ul>
+  </div>
+</section>
+
+<!-- GALERIA FRIULI (Etapa 2) -->
+<section class="slide gallery">
+  <div class="content">
+    <p class="num">Etapa 02 · em imagens</p>
+    <h2>Friuli, de perto.</h2>
+    <p class="sub">As casas no bosque da La Subida, os vinhedos do Collio e o vilarejo do presunto mais delicado do mundo — o lado da Itália que quase ninguém vê.</p>
+    <div class="grid">
+      <figure class="tall">
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZOJ3DiMai1z4NDhRJPlk3v_cpBQQBWhx12aoflr2co2jq8rysyhlYe0DdP1zY0c6Xz-msrNCs31xp5lw_79dBgm7f84OWpDFL7vwHqJ46wwb3856wd6D-ggbfnTp79p7rmnVocI4erOTnkCcDMCmC_lzg=s4800-w800-h600" alt="La Subida">
+        <figcaption>La Subida · Cormòns</figcaption>
+      </figure>
+      <figure class="wide">
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZPvjuC_IM866z9OakJ5MSh9tMi6nXn8utlnliF4J2UyEHbIO6hE1xE87Bi5nhUpkxRUTaStPKHEQCTwNHmXLB1pnD6ssoEgpEVS-1Wixudo5KZ6ll6uo5NnqbNNC2b-G-gBxIXcDxF-z5BOeR5RueSE=s4800-w800-h600" alt="La Subida">
+        <figcaption>La Subida · o relais no bosque</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZOUOZVB1UJufQ0dq3JMwZSrIhYsUrq4n04HJ70SmUHerGTmhEMYw6hLaGpvfNbt6PKiYlu5CYgy_hxbKwqHKV3AYvMgN_WolzddBxJQKGbT12yM73e-KmKyCnJLpgB06dH3ODHZ2NSEGIZ5JOuigq8MgQ=s4800-w800-h600" alt="La Subida">
+        <figcaption>La Subida · cantos do terreno</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZNq6FwA2Fre2IYZL2EP90k7Ckuwz4mmvWRQ67cgob4QyXrJszQRoMGkNS5g0Vj2ZpoBYZF9lXc2xZfqNH6kcD5PvSXf6EwmFlTqMKPT9J2ti2fzxzukwUPyAiyfXHP_vU7VVmykPLgsuSA6=s4800-w800-h600" alt="San Daniele del Friuli">
+        <figcaption>San Daniele del Friuli</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZP_UvH1NqWY5gf43PdCtY6gHDdcG1S1ZiOJhSyxL20gWW483pxjMX8qVDboaFgAsmXdyQH2anlPYwg7jGlK2z_naPyNJrMxoJlOqNNfFNT276MQTytqtOcMtiqWDrEmEojTwqLcW3wHKyCuEqk=s4800-w800-h600" alt="San Daniele del Friuli">
+        <figcaption>San Daniele · o vilarejo do presunto</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZO8YIO8v35W-r6xRA2gsTjLVCoa8sMGddbU9qDY5-aIUyxj4Zr-HmazUnnJ29oPNCkiDwvCKNsJ_KqWfqgbKlAcIlZOjjFzV2f8TWAlfsWXveJoHgYZd1k7qgQAJC4k84Pr9MqQiYxoYATY8g=s4800-w800-h600" alt="San Daniele del Friuli">
+        <figcaption>San Daniele · entre colinas</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- SOČA / NEBESA -->
+<section class="slide has-strip">
+  <div class="bg" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AJRVUZPYPgxFM2e-G9C0drHs1zazB6ewepdcJNbHsKPBO9GE1PLi5zOJcgIa_XZsr9oGxhWdDYUUdkKZyp-5RYeP8r55QZLExedZcqdFIFofaaiJJXOtpWhFDnpZsKn8d6GKkPsu6GFT5dztcYhjZw=s4800-w800-h600');"></div>
+  <div class="scrim"></div>
+  <div class="strip">
+    <div class="s" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AJRVUZO873V_Qs5eFtBDbvO9kgONBP8IHO3Si5G1Rkw4Abwe2dHKyQCwEpkoWwpJ8OIHQzncp5AjJe6Oa_EpkuCzQUSyQ7BvrycqtlK33bpuZE25IHUjNBQvbNsex34FRJATavUpzX7LICYN7RqVM8qjgbN2kg=s4800-w800-h600');"></div>
+    <div class="s" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AJRVUZMounKxkWko-jOjKFWU1TZMNqEl4tleQO665uO-b-OLuUiF61vTepU63mGpTWK-Lbq-k74v7Ws1XdctgAkqO1UAnWNkRRZYopoNn_eLihy0kGw3bNXszGYNV5LMmauWWH9ZCJxPXQDdnk3jNw=s4800-w800-h600');"></div>
+  </div>
+  <div class="content">
+    <p class="num">Etapa 03 · 3 noites · Nebesa Chalets</p>
+    <p class="place">Vale do Soča · Eslovênia</p>
+    <h2>Quatro chalés de vidro,<br>suspensos no céu.</h2>
+    <p class="lede">Cruzamos a fronteira e chegamos ao Nebesa: quatro chalés para casais, a mil metros de altura, com paredes de vidro de chão a teto olhando para os Alpes e o rio Soča lá embaixo. Vizinho a mais de um quilômetro. Sauna, silêncio, privacidade total. E a 20 minutos: a <b>Hiša Franko</b>, restaurante 3 estrelas da chef Ana Roš — uma das melhores refeições do planeta. De dia, trilhas até lagos alpinos e o rio mais bonito da Europa.</p>
+    <ul class="hi"><li>Só 4 chalés · um por casal</li><li>Paredes de vidro &amp; vista dos Alpes</li><li>Sauna privativa &amp; wellness</li><li>Jantar 3★ — Ana Roš</li><li>Rio Soča esmeralda</li><li>Lago Krn &amp; trilhas</li></ul>
+  </div>
+</section>
+
+<!-- GALERIA / HOSPEDAGEM NEBESA (Etapa 3) -->
+<section class="slide gallery">
+  <div class="content">
+    <p class="num">Etapa 03 · a nossa casa no céu</p>
+    <h2>Nebesa: quatro chalés,<br>e mais ninguém.</h2>
+    <p class="sub">Construídos no lugar de um antigo refúgio de esqui, são só quatro chalés de vidro para casais, num terraço a mil metros sobre o vale — e o vizinho mais próximo fica a mais de um quilômetro. Cada um tem cozinha, lareira e uma parede inteira de vidro emoldurando os Julianos. Há três saunas, massagem e até bicicletas elétricas para emprestar. Geladeira sempre abastecida com queijo, vinho e pães locais. E o detalhe que liga tudo: o Nebesa é da família da Ana Roš — refeições da Hiša Franko podem ser entregues no chalé. Privacidade, silêncio e a melhor cozinha do país, no mesmo lugar.</p>
+    <div class="grid">
+      <figure class="wide">
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZMounKxkWko-jOjKFWU1TZMNqEl4tleQO665uO-b-OLuUiF61vTepU63mGpTWK-Lbq-k74v7Ws1XdctgAkqO1UAnWNkRRZYopoNn_eLihy0kGw3bNXszGYNV5LMmauWWH9ZCJxPXQDdnk3jNw=s4800-w800-h600" alt="Nebesa Chalets">
+        <figcaption>Nebesa · paredes de vidro sobre o vale</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZMxIAytkNA3whvoVG01KCR5HmFfjWtx8ElAmusEYxCxj-slzk0Qnqnk6aGfxgxMJtHoDvOO1ZwMo0VIRoGziAjFrlIXPpE7wlfCKl8ZT3LI4gX3pGY9dc2NGq771FA3rkcE1LKWxpQ-F9AZLAc=s4800-w800-h600" alt="Nebesa Chalets">
+        <figcaption>Nebesa · o chalé</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZOC0xtAQNebf2Ne2ZHiiE8Ay8njmHr_F55ji5KuOZd5sw3Kt9aK39-RqrvzdBALGzTfIQFt0qyZ-sLPadvDUcSbD4Yr0I6hComTLdIoi6_QNbvZcW5dp_0mDKMfAThkvc_c2Xlcog17rLauBQ=s4800-w800-h600" alt="Nebesa Chalets">
+        <figcaption>Nebesa · interior minimalista</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZPYPgxFM2e-G9C0drHs1zazB6ewepdcJNbHsKPBO9GE1PLi5zOJcgIa_XZsr9oGxhWdDYUUdkKZyp-5RYeP8r55QZLExedZcqdFIFofaaiJJXOtpWhFDnpZsKn8d6GKkPsu6GFT5dztcYhjZw=s4800-w800-h600" alt="Nebesa Chalets">
+        <figcaption>Nebesa · entre a terra e o céu</figcaption>
+      </figure>
+      <figure class="wide">
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZOIGiF9F_h62a7Pyxx2w_FthciKBN5AnySKx0fQvOqHCMsaR7eCPI7cjR4mPxtviB0lat-UBmEc5MeueSexoC6MlusY_5iMr_QmkdjrVPU8VznhbKlHQX6Af__qGHgRx6b5oQv1xVY3WPWUwkK9fRqP-w=s4800-w800-h600" alt="Hiša Franko">
+        <figcaption>Hiša Franko · a 20 minutos do chalé</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- BOVEC / MANGART -->
+<section class="slide has-strip">
+  <div class="bg" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AJRVUZPQYG2WfCHnbeHviguV8VFD0blN_thvfSAMk2X9KhtFZN3s-IYVB6XcA2U3dA5DXBkePYsjYbqMTnvGxw0HuEn1WyEdhhGKN4W-OvRiCVppoFf_gIUPSQK6RBwWS-xNiY6_dpK0nh6-iBQuZQ=s4800-w800-h600');"></div>
+  <div class="scrim"></div>
+  <div class="strip">
+    <div class="s" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AJRVUZNVRWZ520sa5WXfLZN_hONsEFVMyNNPBrgrtJWyMGZfFCE3asCAvA43jP1EzMClbC5vseK68MJHEtl-Dvo5-fvYW3MLDvn7lfEs6j2B82EWZGZr-jCMEak7uumPkOg4FAh_KJr3zoSgmDbmlQ=s4800-w800-h600');"></div>
+    <div class="s" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AJRVUZMPcfvebzIuJ9uji27a0BCgwMFURL2pAzkRQGu3SrqEN6J56QJCimh8329z4SEoVcK2e_WprLCIQ3DpUJLeUn-7-l_UWs-M6XQWMsixknO9doeP8mj3A2aWz0qMENTnQqL00rja0tFZ3rsXcg=s4800-w800-h600');"></div>
+  </div>
+  <div class="content">
+    <p class="num">Etapa 04 · 2 noites · Bovec</p>
+    <p class="place">Alto Vale do Soča</p>
+    <h2>A estrada mais alta,<br>as cascatas mais bravas.</h2>
+    <p class="lede">Subimos para Bovec, a capital de aventura do vale. Daqui, dirigimos até a Sela do Mangart — a estrada mais alta da Eslovênia — para uma caminhada com vista de tirar o ar, e descemos por cascatas escondidas. Dias intensos, sim, mas no nosso ritmo: sempre uma boa cama e um bom jantar esperando.</p>
+    <ul class="hi"><li>Sela do Mangart (2.072 m)</li><li>Cascata Boka</li><li>Vistas dos Julianos</li><li>Hotel boutique central</li></ul>
+  </div>
+</section>
+
+<!-- VRŠIČ + BOHINJ -->
+<section class="slide has-strip">
+  <div class="bg" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AJRVUZOOUhHfWwS5TgKYgTWVZMs7SoGqK0UqXtIyDuzDDY_E04sN8ggzt_TakKWByN9Z1xGXH1Re8U6sNxU5VSIxnMA-sGRqQJSylpisHofm1PvlaYQlucAVt-zM1mV_jzdEM0qyd_0pMgu9C4u5Gw=s4800-w800-h600');"></div>
+  <div class="scrim"></div>
+  <div class="strip">
+    <div class="s" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AJRVUZOQ_JYKY_3MYTFL6WQauQGJA-jHVxHt8fhoh9CXrZk0VuPVtKx3hcVCCLAaphKZIBYHDPAfvVZtIUM6YdbkkhS-gAUAXvVtXy0EubKgTNM0HxDszkzOXGekwzlaKPWWjshzZHj_m5IOcxUS7_Q=s4800-w683-h600');"></div>
+    <div class="s" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AJRVUZNSYd3FEQ0i-DKoIuRa2iqacdl7YH6d8Kiv_rJpEEK35W_bSEtCNCrjhHaqgFXAaF53_W1RnOel-kbZUYKJ2YMyvieALfi9IsERZSSmqiN8Kyv7qDv1gowkxfs6rlJGTYL-Yd9GRA9lJvrErg=s4800-w800-h600');"></div>
+  </div>
+  <div class="content">
+    <p class="num">Etapa 05 · 4 noites · Bohinj</p>
+    <p class="place">Travessia do Vršič &amp; Lago Bohinj</p>
+    <h2>Cinquenta curvas,<br>e um lago só nosso.</h2>
+    <p class="lede">A travessia do Passo Vršič — 50 curvas no coração do Parque Triglav — é um dos passeios de carro mais bonitos da Europa. Do outro lado, o Lago Bohinj: a versão tranquila e verdadeira da Eslovênia, sem o circo de cartão-postal. Dias entre o Vale dos Sete Lagos, o teleférico de Vogel e mergulhos na água do lago. O desfecho perfeito.</p>
+    <ul class="hi"><li>Passo Vršič · 50 curvas</li><li>Vale dos Sete Lagos</li><li>Teleférico de Vogel</li><li>Mergulho no lago</li><li>Sem multidão</li></ul>
+  </div>
+</section>
+
+<!-- GALERIA ETAPA 5 (Vršič + Bohinj) -->
+<section class="slide gallery">
+  <div class="content">
+    <p class="num">Etapa 05 · em imagens</p>
+    <h2>A travessia e o lago.</h2>
+    <p class="sub">Cinquenta curvas subindo ao coração do Parque Triglav, e do outro lado a Eslovênia tranquila: o Lago Bohinj cercado de montanhas, sem o circo de Bled. O desfecho perfeito da viagem.</p>
+    <div class="grid">
+      <figure class="wide">
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZOXbIOoVBy-SlnlS4L87Y8AlrHlQQyc5pY_MxHHEB0D8or1ZJa7MTq1zOiYUTE5Nqr3oDlupQpp_OEw-xM5-goy-oXvj49cwtD9421ByPoZnLvkCgIUBJmpi2HMjFlMcJgCL8tX_cedEJgYgw=s4800-w800-h600" alt="Passo Vršič">
+        <figcaption>Passo Vršič · as 50 curvas</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZOV4KtKNqlUsNRXaEyFHwJ_fBVDs71frFcPltd4BKCLFcnMt7dtYDMk77YAiOvBLJJE8BHbfwELNfMRN1fXYDp-SoOAkzZDnwbg3S3b6XQ4BPBnyAFwZoucraaos-f8SYAkh4BVzIk7yfzsQQ=s4800-w800-h600" alt="Passo Vršič">
+        <figcaption>Vršič · rumo a Trenta</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZMllMLkYCG7AdwhrGVuzPyaKpXpq6HQNIZ1jBsV1S-m-uikNsHf1vRKSZvGz64n99HK5QuN02sOuWe-_q5mgSKD7UiGirRI3ITVYQlXPK7eP5S1LDrBqwVfMs1PX6e27Tj59RpsN7jtRBo=s4800-w800-h600" alt="Passo Vršič">
+        <figcaption>Vršič · vista dos Julianos</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZOBeaLv-1k3Jbtm_RO9t3KI5DDNR73LJsIW408jkt9ejbvB8Un34RSysCwzq0uNevJaIiFfGImbTgc3gUznQr2xmaV7MOa04YoE_8SKkZgL-veU7E5u0QGrqpsrCnf1pCyuROqH9ORg3yGXkqPHJ4ph-Q=s4800-w800-h600" alt="Lago Bohinj">
+        <figcaption>Lago Bohinj · águas calmas</figcaption>
+      </figure>
+      <figure class="wide">
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZM3-2n7zU5qbUlPiyCZz3CJ8MhcQxQejbdWJ7ovNG2L7dFNR6j9IBFN1d3d0U0eXgrcb9ZWAykqOXa1Z0hbpEjlP8ivGFO_nG0YvtPVjK5_mP9hHmp5Cwu7IG4y_g1Fbjk4aQwxtZ-v4hZ_5A=s4800-w800-h600" alt="Lago Bohinj">
+        <figcaption>Bohinj · cercado de montanhas</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- RHYTHM -->
+<section class="slide rhythm">
+  <div class="content">
+    <p class="num">O ritmo da viagem</p>
+    <h2>Dezesseis dias, cinco cenários,<br>um fio só.</h2>
+    <div class="timeline">
+      <div class="row"><span class="nn">2 noites</span><span class="pl">Veneza</span><span class="ds">chegada, descanso, arte e cicchetti</span></div>
+      <div class="row"><span class="nn">3 noites</span><span class="pl">Friuli · Collio</span><span class="ds">vinho e presunto na origem, mesa estrelada</span></div>
+      <div class="row"><span class="nn">3 noites</span><span class="pl">Soča · Nebesa</span><span class="ds">chalé de vidro, Hiša Franko, rio esmeralda</span></div>
+      <div class="row"><span class="nn">2 noites</span><span class="pl">Bovec</span><span class="ds">a aventura alta: Mangart e cascatas</span></div>
+      <div class="row"><span class="nn">4 noites</span><span class="pl">Bohinj</span><span class="ds">a travessia, os Sete Lagos, o lago tranquilo</span></div>
+      <div class="row"><span class="nn">1 noite</span><span class="pl">Veneza</span><span class="ds">última noite antes de voltar pra casa</span></div>
+    </div>
+    <p class="lede" style="color:#C6D3C6;margin-top:28px;max-width:56ch;font-weight:300;">Tudo num único loop de carro, sem voltar pelo mesmo caminho. Sempre dormindo numa base boutique — nunca acampando, nunca carregando peso. Intenso onde a gente quer, suave onde a gente precisa.</p>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section class="slide close">
+  <div class="bg" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AJRVUZOyVraOZNXBz6Xt0MWc6GHwS_LQuW4agEoDllzBKMqW91-ySZCIVLP6qVGf3gNDRt6-rL4PgnWAfPPGegFTE32q6ZB6mafT6uWKzdfI6oVIkDf0_lVwm3spcSKeLjSdf3L05RQisBdnEpOLMw0=s4800-w800-h600');"></div>
+  <div class="scrim"></div>
+  <div class="content">
+    <p class="num">A pergunta</p>
+    <h2>Aventura, sabor<br>e <b>nós dois.</b></h2>
+    <p class="q">Picos de manhã, um rio verde à tarde, a melhor refeição da vida à noite. Bora?</p>
+  </div>
+</section>
+
+</body>
+</html>
