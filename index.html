@@ -108,6 +108,24 @@
   @media(max-width:760px){.gallery .grid{grid-template-columns:1fr 1fr;grid-auto-rows:150px;}
     .gallery figure.wide{grid-column:span 2;}.gallery figure.tall{grid-row:span 1;}}
 
+  /* DIA A DIA */
+  .daybyday{background:var(--paper);color:var(--ink);justify-content:center;}
+  .daybyday .content{padding:78px 40px;max-width:1140px;}
+  .daybyday .num{color:var(--wine);}
+  .daybyday h2{color:var(--forest);margin-bottom:6px;}
+  .daybyday .sub{color:var(--muted);font-weight:300;margin-bottom:30px;max-width:54ch;font-size:1rem;}
+  .dcards{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));}
+  .dcard{background:#fff;border-radius:11px;overflow:hidden;
+    box-shadow:0 3px 16px rgba(20,40,32,.09);display:flex;flex-direction:column;}
+  .dcard .ph{height:148px;background-size:cover;background-position:center;}
+  .dcard .tx{padding:14px 16px 17px;}
+  .dcard .dtag{font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--soca-deep);font-weight:600;margin-bottom:7px;}
+  .dcard h3{font-family:'Fraunces',serif;font-size:1.08rem;color:var(--forest);
+    margin-bottom:7px;line-height:1.16;}
+  .dcard p{font-size:.85rem;color:var(--muted);line-height:1.5;}
+  @media(max-width:760px){.dcard .ph{height:160px;}}
+
   /* ---- IMPRESSÃO / SALVAR COMO PDF: cada slide = 1 página, com fotos ---- */
   @media print{
     @page{size:landscape;margin:0;}
@@ -170,8 +188,58 @@
     <p class="num">Etapa 01 · 2 noites</p>
     <p class="place">Veneza</p>
     <h2>A chegada que já é<br>parte da viagem.</h2>
-    <p class="lede">Aterrissamos e seguimos para a cidade de barco — não há carro, não há pressa. Dois dias para o corpo se ajustar ao fuso, andando por Cannaregio e Dorsoduro, longe do aperto de San Marco. Cicchetti em <i>bacari</i> de verdade ao entardecer, o mercado de Rialto ao amanhecer. E, só em 2026, a Bienal de Arte espalhada pela cidade.</p>
+    <p class="lede">Aterrissamos e seguimos para a cidade sobre a água — de barco, sem carro, sem pressa. Dois dias para o fuso assentar: manhãs no mercado de peixe de Rialto antes de a multidão acordar, tardes pelos canais quietos de Cannaregio e pela arte de Dorsoduro, e ao entardecer o ritual dos <i>cicchetti</i> e do spritz nos <i>bacari</i> onde só se ouve italiano. Em 2026, ainda, a Bienal de Arte espalhada pela cidade. É Veneza pela porta dos fundos — a de quem mora, não a dos cruzeiros.</p>
     <ul class="hi"><li>Hotel boutique em bairro tranquilo</li><li>Cicchetti &amp; spritz à beira-canal</li><li>Bienal de Arte 2026</li><li>Zero estresse, só descompressão</li></ul>
+  </div>
+</section>
+
+<!-- GALERIA VENEZA (Etapa 1) -->
+<section class="slide gallery">
+  <div class="content">
+    <p class="num">Etapa 01 · em imagens</p>
+    <h2>Veneza, longe da multidão.</h2>
+    <p class="sub">Não a Veneza dos cruzeiros e das filas — a dos canais silenciosos de Cannaregio, do mercado de peixe ao amanhecer, dos bacari onde só se ouve italiano.</p>
+    <div class="grid">
+      <figure class="wide">
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZMiDtpM4vjBRxFSVvqtCctpuMiwzWX4cM161VyzAcWcMi0xEh0-KlDU1ynZv-uFWP95vDeiVxIi9vWK3Jxzl1dxkC8reLvt_alSMM0FRzvAWSVCGahqyzKsbq8p0xnq6lkOtmnD6-QVzlp4Ag=s4800-w800-h600" alt="Cannaregio">
+        <figcaption>Cannaregio · canais sem multidão</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZOtMH143nwdfv7tz8iftvVD8Dnw_Qx164Ihy8TTVsajuMWNlHd65QuAIP3YxlaFFkS7HikW4nJbRG_-nuEiq2PZ2rl1C-BguF6ydxOXP2ddzn-blYv0UF8ZjMjh9CnMVoDyFfdCgAdtA3v-iBQ=s4800-w800-h600" alt="Mercado de Rialto">
+        <figcaption>Rialto · peixe fresco ao amanhecer</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZNYomOGxtT-DSTBot2mXYpxI2usUHHdZgpSWeBSkrbvimF1_j0gzeA_vN_AVJQjILcX17ArXNgiQDO351Tu8Hv7C1fdyoedAno2TvEzPBZDN9rFxYhMDzKWTstcZYj6OVXcy0kSob9FG6DGUQ=s4800-w800-h600" alt="Veneza">
+        <figcaption>Veneza · a cidade dos becos</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZMaOc2irujmXqD1pi-KYPdh3Uuzisf7oo4voeT5PWwp2T_Tin7boiOEGah90pwXBCINudZSlZ2_SpE1tnYJGkxQXEXHIlFBpN0R6U-crdPI6q03WDQRyNLWFlZyfMpGzlYL_HzztgzjcGpYDDs=s4800-w800-h600" alt="Mercado de Rialto">
+        <figcaption>Rialto · as cores do mercado</figcaption>
+      </figure>
+      <figure class="wide">
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZP5GuEsjlGU4oSyz1PISvXDJ2XCjjshzLKd2lVfNtJKaqTjQn_kQ6p4Ft-vLNe_sdyDem3Ui4cmlCEJBpERJ-faXJWMfl8tE6AFXt919bXN8dXircj-UJWqppwhJoD5xkXigbWt8vTzDzH2Fss=s4800-w800-h600" alt="Cannaregio">
+        <figcaption>Cannaregio · a Veneza que se vive</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- DIA A DIA ETAPA 1 -->
+<section class="slide daybyday">
+  <div class="content">
+    <p class="num">Etapa 01 · dia a dia</p>
+    <h2>Veneza, dois dias.</h2>
+    <p class="sub">Chegada leve para o corpo se ajustar — caminhada, arte e comida de bairro, longe do aperto turístico.</p>
+    <div class="dcards">
+      <div class="dcard">
+        <div class="ph" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AJRVUZMv0XIHMwK0RXNFJ11hRq8n48pe80qpGTznvJL9dAVbqmspYwhO3iNeL_H8MgGx0urywcpHYfltBLAmN93CK0t5GB3hqB3SLgS8Kj4RNSjpf8e4XqYx0jiAgiK9VpJLCK34dE_u_56C39uGfg=s4800-w800-h600');"></div>
+        <div class="tx"><p class="dtag">Dia 1</p><h3>Chegada &amp; cicchetti</h3><p>Chegamos de barco e mergulhamos em Cannaregio: bacari de bairro, uma taça de vinho e cicchetti ao pôr do sol.</p></div>
+      </div>
+      <div class="dcard">
+        <div class="ph" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AJRVUZO-iawTR-oVkieDmpMG4v-bP_nUTm1AEja8jR0BDwXvngOyhmTTJK7-ONULuYIFw_eNUlSqkNpaRHhpTgm28A6oJTyy-K9LWuQiPiRzjPULNz_4Jmta6MAUQumJ5ov7hjynpr7jL6G8nQSF=s4800-w800-h600');"></div>
+        <div class="tx"><p class="dtag">Dia 2</p><h3>Rialto &amp; Dorsoduro</h3><p>Mercado de Rialto ao amanhecer, depois a arte de Dorsoduro e a Bienal. Veneza sem o aperto de San Marco.</p></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -187,7 +255,7 @@
     <p class="num">Etapa 02 · 3 noites · La Subida, Cormòns</p>
     <p class="place">Friuli · Collio</p>
     <h2>Dormir num bosque,<br>jantar nas estrelas.</h2>
-    <p class="lede">Nossa base é a La Subida: casinhas de campo espalhadas por um bosque, lareira, vinhedos ao redor — e um restaurante 1 estrela Michelin a poucos passos. De dia, visitamos San Daniele para comer o presunto onde ele nasce, e bebemos Ribolla Gialla na própria vinícola que a faz. É a Itália que poucos conhecem: sem multidão, pura, gostosa.</p>
+    <p class="lede">Nossa base é a La Subida: uma dúzia de casinhas de campo dispersas num bosque, cada uma com lareira e varanda, e um restaurante 1 estrela Michelin a poucos passos. Daqui partimos para o ritual que define a região — comer o presunto de San Daniele fatiado onde ele é curado há séculos, e beber a Ribolla Gialla na adega de quem a reinventou, em Oslavia. No meio, a Cividale medieval dos lombardos e sua Ponte do Diabo sobre o rio esmeralda. É a Itália que escapou do turismo: sem fila, sem pressa, profundamente saborosa.</p>
     <ul class="hi"><li>Relais boutique no bosque</li><li>Jantar 1★ Michelin</li><li>Presunto de San Daniele na origem</li><li>Vinho do Collio na vinícola</li><li>Caminhada leve entre vinhas</li></ul>
   </div>
 </section>
@@ -223,6 +291,41 @@
         <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZO8YIO8v35W-r6xRA2gsTjLVCoa8sMGddbU9qDY5-aIUyxj4Zr-HmazUnnJ29oPNCkiDwvCKNsJ_KqWfqgbKlAcIlZOjjFzV2f8TWAlfsWXveJoHgYZd1k7qgQAJC4k84Pr9MqQiYxoYATY8g=s4800-w800-h600" alt="San Daniele del Friuli">
         <figcaption>San Daniele · entre colinas</figcaption>
       </figure>
+      <figure class="wide">
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZP0b9rhcj5skCPWAUzG4tD6bV9-yNuY11cvjt0TAlkusS4k1osAM2qyRQkPoR5t3yXIBrSyOWJyEYDo1jVzdlLR6YuB0vDO64pt4cTxOeueyiBYREmZMq1kdCvrzgt3PngXgYpI7kzxPhHatg=s4800-w800-h600" alt="Cividale del Friuli">
+        <figcaption>Cividale · a Ponte do Diabo sobre o Natisone</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZM_wwSO_gd54yFTPFkRANBvoAZ3pDiuTBmKyklZ3_lIB4r4NJKwH0KiVR5Vv9IoyeRGhZ6Z7PFgceWAJjkvq9V5VBUF3H6niM2plSYgCXFV_m9EYd4bQn75iZYpA-JCaKHH_1nMGjz8nggPNQ=s4800-w800-h600" alt="Gravner Oslavia">
+        <figcaption>Gravner · onde nasceu o orange wine</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZOGRO9FPp8xV3wm6rcwoZjtocoOPxVgHi0S8h5eAAXpwdrInVL6Jz0dZl93OeXtm2xrfMbVI12RNBF56xZz0FnB9ngb3uPxByOZjD00DxIHpZ4a58U02lkaLD3bmawNp4L5ndjfvUskYFSCzA=s4800-w800-h600" alt="Gravner Oslavia">
+        <figcaption>Oslavia · vinhas sobre a fronteira</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- DIA A DIA ETAPA 2 -->
+<section class="slide daybyday">
+  <div class="content">
+    <p class="num">Etapa 02 · dia a dia</p>
+    <h2>Friuli, três dias.</h2>
+    <p class="sub">A rota do sabor na origem: presunto onde ele nasce, vinho onde ele é feito, e a Itália medieval sem turistas.</p>
+    <div class="dcards">
+      <div class="dcard">
+        <div class="ph" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AJRVUZNNeJIY8zSTwQ4hZWzWp5MlOHkRDrVIxlDuzeHLEWc1h4-ghhJfPYvFSuqmAq4j21mx8WkqIwZ-1arRxks_LEPbbmr_zGoTYYdXSpn1yqOLpuxPb4hRwjXO0uZOULWuW22AaQU9PcD_tdrM=s4800-w800-h473');"></div>
+        <div class="tx"><p class="dtag">Dia 3</p><h3>Chegada ao Collio</h3><p>Pegamos o carro e seguimos para Cormòns. Primeira vinícola do Collio à tarde, jantar 1★ na La Subida.</p></div>
+      </div>
+      <div class="dcard">
+        <div class="ph" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AJRVUZOng5F3lUXnEh6GGY5m-5iQb7DO2K3-JWhmAw3qquCtquduYp-E3WCthm5eJgHUjP4bkMDRK_Kf-wn9nzR2g7kp3dHg5gKZ4cdWlS022H_W4PEUprH9z-cdWlS4BricphIzdKrsEenIWrS6HN0=s4800-w800-h600');"></div>
+        <div class="tx"><p class="dtag">Dia 4</p><h3>San Daniele &amp; Cividale</h3><p>De manhã, o presunto na origem em San Daniele. À tarde, a Cividale lombarda e sua Ponte do Diabo sobre o rio esmeralda.</p></div>
+      </div>
+      <div class="dcard">
+        <div class="ph" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AJRVUZMve3st2t6Mr0CA5uCf0pGeF_eWduo63MKiHEmYwXqnWafFkrTxI1c6UTAZb9yNkgiP5OpSVG8b16sfuNCUwbQsjL82JKLgGv1_xlBxS8k72QWRUmSlFvEeA7jmzr6qc02F3Fw8ne02xrJu=s4800-w800-h600');"></div>
+        <div class="tx"><p class="dtag">Dia 5</p><h3>Vinhos de Oslavia</h3><p>Os lendários "orange wines" de Gravner e Radikon, na própria vinícola, e uma caminhada leve entre as vinhas do Monte Quarin.</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -239,7 +342,7 @@
     <p class="num">Etapa 03 · 3 noites · Nebesa Chalets</p>
     <p class="place">Vale do Soča · Eslovênia</p>
     <h2>Quatro chalés de vidro,<br>suspensos no céu.</h2>
-    <p class="lede">Cruzamos a fronteira e chegamos ao Nebesa: quatro chalés para casais, a mil metros de altura, com paredes de vidro de chão a teto olhando para os Alpes e o rio Soča lá embaixo. Vizinho a mais de um quilômetro. Sauna, silêncio, privacidade total. E a 20 minutos: a <b>Hiša Franko</b>, restaurante 3 estrelas da chef Ana Roš — uma das melhores refeições do planeta. De dia, trilhas até lagos alpinos e o rio mais bonito da Europa.</p>
+    <p class="lede">Cruzamos a fronteira e subimos ao Nebesa — "céu", em esloveno. Quatro chalés de vidro para casais, a mil metros de altura, paredes transparentes de chão a teto emoldurando os Alpes e o Soča correndo verde lá embaixo. Vizinho a mais de um quilômetro: só silêncio, sauna e privacidade absoluta. E a vinte minutos, a <b>Hiša Franko</b> da chef Ana Roš — três estrelas Michelin, eleita entre os melhores restaurantes do mundo, que pode até entregar o jantar no chalé. De dia, trilhas a lagos alpinos e gargantas de água irreal. À noite, uma das melhores refeições da nossa vida.</p>
     <ul class="hi"><li>Só 4 chalés · um por casal</li><li>Paredes de vidro &amp; vista dos Alpes</li><li>Sauna privativa &amp; wellness</li><li>Jantar 3★ — Ana Roš</li><li>Rio Soča esmeralda</li><li>Lago Krn &amp; trilhas</li></ul>
   </div>
 </section>
@@ -271,6 +374,41 @@
         <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZOIGiF9F_h62a7Pyxx2w_FthciKBN5AnySKx0fQvOqHCMsaR7eCPI7cjR4mPxtviB0lat-UBmEc5MeueSexoC6MlusY_5iMr_QmkdjrVPU8VznhbKlHQX6Af__qGHgRx6b5oQv1xVY3WPWUwkK9fRqP-w=s4800-w800-h600" alt="Hiša Franko">
         <figcaption>Hiša Franko · a 20 minutos do chalé</figcaption>
       </figure>
+      <figure>
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZNDU9Mm9krNV84VC3QWC-yhsvHEQmA_mgEVnmZwbskWZeEgmrfH0HEwHPhpHPuwCj0nBlXtubAZlitWpYdqI31uD0BslPQTPWZ6gVBZwHPB0bNRXi4oqfsnsyMfjvzH8oyi2wuknBMo09TL3_U=s4800-w800-h600" alt="Lago Krn">
+        <figcaption>Lago Krn · o maior lago alpino do país</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZPlIzbO9vcpdAtkDtovb6r9cYLGqS6FxLpgMC-cbborbgxkifDjOhuVAinls_rYPGK7xwGU9ElQipi3k3HpP_k2sZnbujPMYErmD_DYu2HOtJOO1DkGx1z5kvsVez-0qH8UcMCf5PVQYsDOTw=s4800-w800-h600" alt="Garganta do Soča">
+        <figcaption>O rio Soča · esmeralda de verdade</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZNL63eg2Kzprswm6d8DlE8kBWhXGxC0_dZurra_9FlukEIf5g1kwIUDf5ZtCKZLUj2iCspXZpNd3ImaPS96U_AkAEDJ_uxuC-bVBFn12BaKIOxl9ZmXx6WzRH2UqhYYIqCCsOcmbEI9l2FT=s4800-w800-h600" alt="Lago Krn">
+        <figcaption>Krn · escondido entre os picos</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- DIA A DIA ETAPA 3 -->
+<section class="slide daybyday">
+  <div class="content">
+    <p class="num">Etapa 03 · dia a dia</p>
+    <h2>Vale do Soča, três dias.</h2>
+    <p class="sub">O coração da viagem: trilhas até lagos e gargantas de água esmeralda, coroadas por um jantar 3 estrelas.</p>
+    <div class="dcards">
+      <div class="dcard">
+        <div class="ph" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AJRVUZMOrhZDGtFrw8s8erThBmuiTxqRbd-VZpgFs8wbHyLBEHR5VlTY9AIMNkDeSC20RkoN8TuBhW6BK_hU5Y8LZLObBWOFM_kDTsDL_Mk51BvhaXdwDT2-ZRYztCE1xzwbf_0ZMkLazQT0EcniLfA=s4800-w800-h600');"></div>
+        <div class="tx"><p class="dtag">Dia 6</p><h3>Kozjak &amp; Kobarid</h3><p>Aclimatação suave: a trilha até a cachoeira turquesa de Kozjak e a história da Grande Guerra em Kobarid.</p></div>
+      </div>
+      <div class="dcard">
+        <div class="ph" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AJRVUZNDU9Mm9krNV84VC3QWC-yhsvHEQmA_mgEVnmZwbskWZeEgmrfH0HEwHPhpHPuwCj0nBlXtubAZlitWpYdqI31uD0BslPQTPWZ6gVBZwHPB0bNRXi4oqfsnsyMfjvzH8oyi2wuknBMo09TL3_U=s4800-w800-h600');"></div>
+        <div class="tx"><p class="dtag">Dia 7</p><h3>Lago Krn</h3><p>A grande caminhada do vale: subida até o maior lago alpino do país, escondido entre os picos. Intenso e inesquecível.</p></div>
+      </div>
+      <div class="dcard">
+        <div class="ph" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AJRVUZPlIzbO9vcpdAtkDtovb6r9cYLGqS6FxLpgMC-cbborbgxkifDjOhuVAinls_rYPGK7xwGU9ElQipi3k3HpP_k2sZnbujPMYErmD_DYu2HOtJOO1DkGx1z5kvsVez-0qH8UcMCf5PVQYsDOTw=s4800-w800-h600');"></div>
+        <div class="tx"><p class="dtag">Dia 8</p><h3>Soča &amp; Hiša Franko</h3><p>De manhã, o rio esmeralda e sua grande garganta. À noite, o jantar 3 estrelas da Ana Roš. O dia perfeito.</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -287,8 +425,62 @@
     <p class="num">Etapa 04 · 2 noites · Bovec</p>
     <p class="place">Alto Vale do Soča</p>
     <h2>A estrada mais alta,<br>as cascatas mais bravas.</h2>
-    <p class="lede">Subimos para Bovec, a capital de aventura do vale. Daqui, dirigimos até a Sela do Mangart — a estrada mais alta da Eslovênia — para uma caminhada com vista de tirar o ar, e descemos por cascatas escondidas. Dias intensos, sim, mas no nosso ritmo: sempre uma boa cama e um bom jantar esperando.</p>
+    <p class="lede">Subimos para Bovec, a capital de aventura do vale, cercada pelos picos mais altos dos Julianos. Daqui dirigimos até a Sela do Mangart — a estrada mais alta da Eslovênia — para uma caminhada suspensa sobre o vazio, e descemos por cachoeiras que despencam direto da rocha, como a Boka, a mais alta do país. No dia seguinte, as gargantas de Tolmin, onde a água azul corre no fundo de fendas estreitas. Dias intensos de verdade — mas sempre com uma cama boa e um bom jantar esperando no fim.</p>
     <ul class="hi"><li>Sela do Mangart (2.072 m)</li><li>Cascata Boka</li><li>Vistas dos Julianos</li><li>Hotel boutique central</li></ul>
+  </div>
+</section>
+
+<!-- GALERIA BOVEC (Etapa 4) -->
+<section class="slide gallery">
+  <div class="content">
+    <p class="num">Etapa 04 · em imagens</p>
+    <h2>Água por todos os lados.</h2>
+    <p class="sub">O alto vale é o reino da água: o rio Soča correndo verde entre paredes de calcário, a cachoeira mais alta do país, gargantas onde a luz mal alcança o fundo.</p>
+    <div class="grid">
+      <figure class="wide">
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZNZa57OhNSOPxAs5MiazUViSeDojNcdQ3tOw6eIJneeXXjw8XiQOun8U8zJixntwpoz3VoM1gYpSOnbDRj2SJLhWYDDr8LddIjMH4gWHqdHZr1cGEvl6a8VWL9MRPn_kj6EmtCTsDEfoXTAoN74FKSwqw=s4800-w800-h600" alt="Garganta do Soča">
+        <figcaption>Garganta do Soča · água esmeralda</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZPDGE8T0RxNOf_tv-XOIJsJdcXIh8gzl2j52xKivgQLs2U0mt8rECbU6irNEHWKLu5jrP42AMtWTAc3Uvfr7MFT-bv-VttaShEnKYlntuhLav06qy0rx943pVvmXCa0cTm1NVwlOiok-kbZztI66rA3kA=s4800-w800-h600" alt="Cascata Boka">
+        <figcaption>Cascata Boka · a mais alta do país</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZPhSLWOvCcm5lvwXtloGI2trX_McC4QXX3z0rxfitiCHiZszFio_GTH4lbVEyuhB7p-9EPJUwx_0mgqMls_hKZqtoPJ1wqYTuvxT1MzX_z8_d-DR0_fZEcRh93hPn-p0rU4vUtIzrd5jHZPJg=s4800-w800-h600" alt="Gargantas de Tolmin">
+        <figcaption>Gargantas de Tolmin</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZO87jtEHW2ohGdbpWbMuGB_pspPwTt0oZgqSFCDUGBcqpSctXGYX4ETbjy_dux9IlNa4iqDciWCGYuLrR_uQaYjIHDkFQiOgt8x-uXy1jGW_6eaMwvTu_GfvNDEt616jEQmE6a2mVU8oM5tSw=s4800-w800-h600" alt="Cascata Boka">
+        <figcaption>Boka · despencando da rocha</figcaption>
+      </figure>
+      <figure class="wide">
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZOQOmn0FV00kE_J5XmY0qVGrOWRiZa4Bj5YIJz4LNClmjdChzPdyN3-HvCO5wyq4_b5s30__Xq_HuSNUbDbDrysU5fMpKTctxiVyqOXrr_w0b06bo-G_WqTO8zZyZyjmz_WSY2VD0KxVk-C_Q=s4800-w800-h600" alt="Rio Soča">
+        <figcaption>O rio mais bonito da Europa</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZPqoBBe5ZoWh2OOHG76x63v7e68ywiB_vf53rTWHluk-Y2gciXEs-6s4SlfnUA9SBiB0ajWl-CBpZ09Cf091ZeSrrlTpnHVqiv2ng5fLWvFNl7Qj0pIpPThGIa-cBOH0OL6-TAFWc0BHodE1w=s4800-w800-h600" alt="Gargantas de Tolmin">
+        <figcaption>Tolmin · pontes sobre o azul</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- DIA A DIA ETAPA 4 -->
+<section class="slide daybyday">
+  <div class="content">
+    <p class="num">Etapa 04 · dia a dia</p>
+    <h2>Alto Soča, dois dias.</h2>
+    <p class="sub">A aventura nas alturas: a estrada mais alta do país, as cachoeiras mais altas, as gargantas mais selvagens.</p>
+    <div class="dcards">
+      <div class="dcard">
+        <div class="ph" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AJRVUZMJqWwKGlDp4zNFsWNzv1XQB98JWKzt6atrR4bJSGp6poSGwusWIaW_JwdZU4kz08FNM994n_3zc8SG6chpI_kdVsCX1mMYyXXzdKJmNI8BFUqHKptxhz2US-nodp1zUbHb3IOYN2-V5jI7Sw=s4800-w800-h600');"></div>
+        <div class="tx"><p class="dtag">Dia 9</p><h3>Mangart &amp; Boka</h3><p>A estrada mais alta do país até a Sela do Mangart, e a cachoeira Boka — a mais alta da Eslovênia — despencando da rocha.</p></div>
+      </div>
+      <div class="dcard">
+        <div class="ph" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AJRVUZNI_JhxXcmLMhXKUumF7f3OIm3YGiI3OJCl4sLgYRhrBHphhAabVRwSP02L1SxXSTlaXfT5Rlzjn4Hh-0qAYFx7Bs2CLHhuS_LfuQqbgqfziHwHGydpjP8ew24HVYjgDBPktBAy_OoQoFN5luM=s4800-w800-h600');"></div>
+        <div class="tx"><p class="dtag">Dia 10</p><h3>Gargantas de Tolmin</h3><p>Um dia mais leve nas gargantas de Tolmin, o ponto mais selvagem do Parque Triglav, com pontes suspensas sobre a água azul.</p></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -304,7 +496,7 @@
     <p class="num">Etapa 05 · 4 noites · Bohinj</p>
     <p class="place">Travessia do Vršič &amp; Lago Bohinj</p>
     <h2>Cinquenta curvas,<br>e um lago só nosso.</h2>
-    <p class="lede">A travessia do Passo Vršič — 50 curvas no coração do Parque Triglav — é um dos passeios de carro mais bonitos da Europa. Do outro lado, o Lago Bohinj: a versão tranquila e verdadeira da Eslovênia, sem o circo de cartão-postal. Dias entre o Vale dos Sete Lagos, o teleférico de Vogel e mergulhos na água do lago. O desfecho perfeito.</p>
+    <p class="lede">A travessia do Passo Vršič — cinquenta curvas em gancho cravadas no coração do Parque Triglav — é um dos passeios de carro mais espetaculares da Europa, com parada no alto para a trilha da Slemenova špica. Do outro lado nos espera o Lago Bohinj: a Eslovênia verdadeira e tranquila, sem o circo de cartão-postal de Bled. Quatro dias entre o vale escondido dos Sete Lagos, o teleférico de Vogel com o Triglav inteiro à vista, e tardes de mergulho nas águas claras do lago. O desfecho perfeito para nós dois.</p>
     <ul class="hi"><li>Passo Vršič · 50 curvas</li><li>Vale dos Sete Lagos</li><li>Teleférico de Vogel</li><li>Mergulho no lago</li><li>Sem multidão</li></ul>
   </div>
 </section>
@@ -336,6 +528,49 @@
         <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZM3-2n7zU5qbUlPiyCZz3CJ8MhcQxQejbdWJ7ovNG2L7dFNR6j9IBFN1d3d0U0eXgrcb9ZWAykqOXa1Z0hbpEjlP8ivGFO_nG0YvtPVjK5_mP9hHmp5Cwu7IG4y_g1Fbjk4aQwxtZ-v4hZ_5A=s4800-w800-h600" alt="Lago Bohinj">
         <figcaption>Bohinj · cercado de montanhas</figcaption>
       </figure>
+      <figure class="wide">
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZM3-2n7zU5qbUlPiyCZz3CJ8MhcQxQejbdWJ7ovNG2L7dFNR6j9IBFN1d3d0U0eXgrcb9ZWAykqOXa1Z0hbpEjlP8ivGFO_nG0YvtPVjK5_mP9hHmp5Cwu7IG4y_g1Fbjk4aQwxtZ-v4hZ_5A=s4800-w800-h600" alt="Lago Bohinj">
+        <figcaption>Bohinj · cercado de montanhas</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZN75CTtaKOInlDJh3KKssz0-8CZ_CjpVYvkxxgKLCEbEpac-lEJHmWYZIbcp6xSey9Cv1BQLOH1F50PS0ktu-oX0kfHXLYg49tnm_4NH-iJF5_r0-oR6gcdQ1ngUPh2NMUGfwznZi3QRJmDaQ=s4800-w800-h600" alt="Vale dos Sete Lagos">
+        <figcaption>Sete Lagos · o vale escondido</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZOCRWSHDG7vrWax6JxHEebd7nHOmDxnYfQhx3xFzraPDGrQ0gdloCiymfQhl0fmlFk-uPZ7maTdDNbaHq7sPwJn2MHDI_Ni7k4IMeFaB1iQIyjMxhhEsCopK3QY6b4vcIJCCvleiYVWxwylSLg=s4800-w800-h600" alt="Vogel">
+        <figcaption>Vogel · panorama sobre o Triglav</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="https://lh3.googleusercontent.com/place-photos/AJRVUZNg5IEFpCCmnolSwNrA68PBnmZ6R_gAXWVojASHljuo7Y7YMA_Z9hwDcqERUJ_DCCB7mTvMw5gfQU4xZT9E3nUTXAXhwa2Nh6i1RO4DKAn2K0sWmsezfS9Jvg-RqF5XOhYj4GpfPtqylM1jBA=s4800-w800-h600" alt="Garganta de Mostnica">
+        <figcaption>Mostnica · a garganta final</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- DIA A DIA ETAPA 5 -->
+<section class="slide daybyday">
+  <div class="content">
+    <p class="num">Etapa 05 · dia a dia</p>
+    <h2>Vršič &amp; Bohinj, quatro dias.</h2>
+    <p class="sub">A travessia épica e o desfecho tranquilo: lagos alpinos, teleférico, mergulhos no lago e gargantas escondidas.</p>
+    <div class="dcards">
+      <div class="dcard">
+        <div class="ph" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AJRVUZNIskx-wvMW7g8hyT4tx9QYAM0VNlHrhFdDeQ-hxhPl3BK2pyqr_1AvEyfB27KQljVDcbZfVnwpPRjmX7C0PBBexZeoARgUUf9_OQLNoPLOMWrFHzd5-B9m7VUl_efmUAyfUP2nb3AhyH1eqg=s4800-w800-h600');"></div>
+        <div class="tx"><p class="dtag">Dia 11</p><h3>Travessia do Vršič</h3><p>As 50 curvas, com parada no alto para a trilha da Slemenova špica e a vista do Jalovec. Chegada a Bohinj.</p></div>
+      </div>
+      <div class="dcard">
+        <div class="ph" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AJRVUZMm4hIPPAfYui5wzfOAhcEjc0RgMGwm67Jhio9IpzJZKKNaHiH-oduZYm9dH-uB7DkYxzIdQNXHQ8wHHz4PiclGUhUyrZieWXtq_I2TyBYM-z3Y32ZlbkRp2Xy0_IaN23xPc0P2sN0YbWw8ym5Oih_c8g=s4800-w800-h600');"></div>
+        <div class="tx"><p class="dtag">Dia 12</p><h3>Vale dos Sete Lagos</h3><p>A caminhada mais bonita do Triglav: o vale escondido dos lagos alpinos, um atrás do outro.</p></div>
+      </div>
+      <div class="dcard">
+        <div class="ph" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AJRVUZO9_pyFWhl7WBIVHheYIJoYyBnyyB4e-k5p4T2-gDejYhoD5ErH8J4c8UqO5PF84RoTn4L5lf6a8daZJK_fGcE4jjx51sQ_HPrqVGR0Yhvp9AZfek68KJtjiA7-_cR7y3VdDn5MJgVI6TnWOQ=s4800-w800-h600');"></div>
+        <div class="tx"><p class="dtag">Dia 13</p><h3>Vogel &amp; o lago</h3><p>Teleférico até as alturas de Vogel, panorama sobre o Triglav, e tarde de mergulho no Lago Bohinj.</p></div>
+      </div>
+      <div class="dcard">
+        <div class="ph" style="background-image:url('https://lh3.googleusercontent.com/place-photos/AJRVUZNg5IEFpCCmnolSwNrA68PBnmZ6R_gAXWVojASHljuo7Y7YMA_Z9hwDcqERUJ_DCCB7mTvMw5gfQU4xZT9E3nUTXAXhwa2Nh6i1RO4DKAn2K0sWmsezfS9Jvg-RqF5XOhYj4GpfPtqylM1jBA=s4800-w800-h600');"></div>
+        <div class="tx"><p class="dtag">Dia 14</p><h3>Mostnica &amp; Voje</h3><p>Um último dia tranquilo: a garganta de Mostnica e os prados do vale de Voje. Despedida dos Alpes.</p></div>
+      </div>
     </div>
   </div>
 </section>
